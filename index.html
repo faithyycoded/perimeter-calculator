@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<style>
+    body {
+        margin: 0%;
+        background-color: #9c68af;
+    }
+
+    .main-content {
+        background-color: white;
+
+        font-family: Arial, sans-serif;
+        max-width: 400px;
+        margin: 50px auto;
+        padding: 20px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+
+        h2 {
+            font-size: 1.5rem;
+            line-height: 0.8rem;
+            text-align: center;
+        }
+
+        .label-input {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+
+            label {
+                font-size: 17px;
+                font-weight: bold;
+                margin-top: 8px;
+            }
+
+            input,
+            select {
+                height: 30px;
+                padding: 5px;
+                font-size: 15px;
+                cursor: pointer;
+            }
+        }
+
+        button {          
+            margin: 30px 100px;
+            background-color: #9150a8;
+            color: white;
+            border-radius: 10px;
+            border: none;
+            height: 40px;
+            width: 200px;
+
+            font-size: 17px;
+            padding: 5px;
+
+            cursor: pointer;            
+        }
+
+        .result-fbk{
+            margin-bottom: 8px;
+            color:#110116;
+
+            font-size: 16px;
+            font-style: oblique;
+            font-weight: 400;
+            padding: 10px;
+            text-align: center;
+        }
+        
+    }
+</style>
+
+<body>
+    <div class="main-content">
+        <h2>Perimeter Calculator</h2>
+
+        <div class="label-input">
+            <label>Length:</label>
+            <input type="text" id="length" placeholder="Enter length">
+        </div>
+
+        <div class="label-input">
+            <label>Width:</label>
+            <input type="text" id="width" placeholder="Enter width">
+        </div>
+
+        <div class="label-input">
+            <label>Unit:</label>
+            <select id="unit">
+                <option value="cm">Centimetres (cm)</option>
+                <option value="m">Metres (m)</option>
+                <option value="in">Inches (in)</option>
+            </select>
+        </div>
+
+        <button onclick="enter()">Calculate Perimeter</button>
+
+        <div class="result-fbk" id="result"></div>
+    </div>
+</body>
+
+</html>
+
+<script>
+
+    let firstInput = document.getElementById("length");
+    let secondInput = document.getElementById("width")
+    let unitSelected = document.getElementById("unit")
+    let result = document.getElementById("result")
+
+    function enter() {
+
+        let lengthInput = parseFloat(firstInput.value.trim());
+        let widthInput = parseFloat(secondInput.value.trim());
+        let unit = unitSelected.value;
+
+        if (lengthInput === '' || widthInput === '') {
+            alert('all input must be filled')
+        }
+        else if (isNaN(lengthInput) || isNaN(widthInput)) {
+            alert('please enter a valid number')
+        }
+        else if (lengthInput <= 0 || widthInput <= 0) {
+            alert('number must be greater than zero')
+        }
+        else {
+
+            result.innerHTML = `The Perimeter of a Rectangle with length ${lengthInput}${unit} and width ${widthInput}${unit} is ${2 * (lengthInput + widthInput)}${unit}`
+        }
+
+    }
+
+</script>
